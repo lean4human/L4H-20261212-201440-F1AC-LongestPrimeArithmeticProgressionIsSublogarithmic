@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-201440-F1AC-LongestPrimeArithmeticProgressionIsSublogarithmic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $L(N)$ be the maximum length of an arithmetic progression of primes in $\\{1,\\ldots,N\\}$, with $L(N)=0$ if there are no primes in that interval. Is $L(N)=o(\\log N)$ as $N\\to\\infty$?",
+          "title": "Erdős and Graham’s question on the growth of the longest arithmetic progression of primes",
+          "value": "The statement fixes the asymptotic restriction on prime progressions at a given cutoff. It lets a proof establish a uniform upper bound and a disproof establish a positive logarithmic lower ratio along an unbounded sequence of cutoffs."
+        },
+        "zh": {
+          "statement": "令 $L(N)$ 为 $\\{1,\\ldots,N\\}$ 中素数等差数列的最大长度。区间内没有素数时，令 $L(N)=0$。当 $N\\to\\infty$ 时，是否有 $L(N)=o(\\log N)$？",
+          "title": "埃尔德什与格雷厄姆关于最长素数等差数列增长速度的问题",
+          "value": "命题刻画在给定上限下素数等差数列长度的渐近限制。正向证明须给出对所有此类数列统一成立的上界。否证可沿一列趋于无穷的上限，证明数列长度与上限对数之比始终大于某个正常数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "1979 paper, Section 2, last paragraph, printed p. 339 (PDF p. 15). Repeated in the 1980 monograph, Section 2, last paragraph, printed p. 23 (PDF p. 19). Erdős Problems, No. 200.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham asked the question and recorded a logarithmic upper bound from the prime number theorem. Green and Tao proved the existence of arbitrarily long prime progressions. Granville gave a conjectural estimate for their least endpoint at a given length.",
+        "revision": "b0e0cfccc1964b800814cf4c8828f96fa8d57ae3",
+        "sha256": "fb06cfac44d3f8967007245be16e5445422a8fbef4859407585e63b41a44b6fe"
+      },
+      "state": "preparing",
+      "target_digest": "b06d45636396221680c9be2a2ad2437d2382fd3fd5e7c0a04bd4073aca3f045a"
+    }
+  }
 }
