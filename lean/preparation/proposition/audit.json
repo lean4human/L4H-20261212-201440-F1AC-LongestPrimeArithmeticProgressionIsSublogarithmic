@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A singleton can be represented with d = 1. Zero difference is excluded and descending progressions can be put in increasing order.",
+      "clause": "progression",
+      "conclusion": "Each witness gives exactly k distinct terms. Every increasing prime progression has these parameters.",
+      "definitions": "The index starts at zero, and a + i d is the i-th term. A positive difference makes this index map injective.",
+      "dependencies": "The reasoning uses natural number arithmetic and the fact that primes are at least two.",
+      "hypotheses": "The target assumes d > 0 and k > 0. Index zero is then present and Nat.Prime a gives a ≥ 2.",
+      "nonvacuity": "The triple with a = 2, d = 1 and k = 1 satisfies the hypotheses at each cutoff N ≥ 2.",
+      "quantifiers": "The target ranges over all natural triples a, d and k. It checks the terms at all natural indices i with i < k.",
+      "scope_and_credit": "The progression form comes from Erdős and Graham's question. Green and Tao prove that prime progressions occur for every positive length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 7 the progression 3, 5, 7 reaches the cutoff and qualifies. At N = 6 its last term exceeds the cutoff.",
+      "clause": "endpoint",
+      "conclusion": "The size condition on all terms is equivalent to bounding the last term by N. The separate primality condition applies to every term.",
+      "definitions": "With d > 0 the largest term is a + (k − 1)d. Primality gives the lower endpoint condition of the interval.",
+      "dependencies": "Monotonicity of the indexed terms and integrality justify the endpoint condition. For a strict real cutoff x the corresponding inclusive integer cutoff is ceil(x) − 1.",
+      "hypotheses": "The positivity of k makes k − 1 a valid natural index. The positivity of d makes the indexed terms increasing.",
+      "nonvacuity": "The pair 2, 3 satisfies the endpoint and primality conditions at N = 3.",
+      "quantifiers": "Each admissible i must satisfy both primality and the same cutoff inequality.",
+      "scope_and_credit": "The original printed a + kt < x is read as the last term a + td < x. The interval in Erdős Problems 200 confirms the endpoint interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There can be several progressions attaining the same length. A singleton admits arbitrarily many positive differences while contributing only length one.",
+      "clause": "maximum",
+      "conclusion": "Every length is at most the maximum. Conversely, evaluating the universal bound on a progression that attains the positive maximum bounds the maximum itself.",
+      "definitions": "Positive difference makes the k terms distinct in a set with N elements. The set of lengths is therefore a subset of the naturals from zero to N after adjoining zero.",
+      "dependencies": "In the fixed upstream definition, the set cardinality requirement rules out a zero difference for lengths above one. A singleton can use positive difference one. The bounded natural supremum, which includes the empty progression of length zero, is the same maximum.",
+      "hypotheses": "All terms must be prime and lie in the same finite interval. For every N ≥ 2 the prime two supplies a positive attainable length.",
+      "nonvacuity": "At N = 2 the maximum is attained by the singleton consisting of two. Its length is one.",
+      "quantifiers": "For each eligible cutoff, the target applies one bound to every admissible triple.",
+      "scope_and_credit": "The longest length is the quantity specified by Erdős and Graham and by Erdos200.longestPrimeArithmeticProgressions in the fixed Formal Conjectures file.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are no primes for N = 0 or N = 1. A positive-length witness exists as soon as N = 2.",
+      "clause": "empty-interval",
+      "conclusion": "Zero is the manuscript value in the empty case. Omitting zero-length witnesses preserves the eventual inequality because zero always satisfies the bound on the tail.",
+      "definitions": "Adjoining zero defines the maximum when the set of positive attainable lengths is empty.",
+      "dependencies": "The upstream set definition admits the empty set at length zero. The real logarithm is positive at natural cutoffs of at least two.",
+      "hypotheses": "A prime-free interval excludes every positive-length witness because its first term would have to be prime and in the interval.",
+      "nonvacuity": "Every cutoff admitted by the threshold has at least the prime two.",
+      "quantifiers": "A positive length requires a term at index zero for every witness. The eventual assertion only uses cutoffs at least two.",
+      "scope_and_credit": "The frozen manuscript explicitly supplies the zero convention for the finite initial cases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finitely many small cutoffs leave the limit unchanged. Counting all the terms adds one to the final zero-based index. The ratio of that one to the logarithm tends to zero.",
+      "clause": "little-o",
+      "conclusion": "Dividing by the logarithm gives an eventual ratio bound for every positive epsilon. Halving epsilon also gives the strict inequality in the usual convergence definition. The resulting limit is zero.",
+      "definitions": "The real cast of the length is compared with epsilon times the real natural logarithm. On the tail both the maximum length and the logarithm are nonnegative, so their norms are their values.",
+      "dependencies": "Finite maximum attainment turns the termwise bound into a bound on L(N). The epsilon characterization of little-o at natural atTop then gives the fixed upstream statement.",
+      "hypotheses": "The cutoff N ≥ 2 gives a positive logarithm. The threshold may be increased to two without changing an eventual bound.",
+      "nonvacuity": "A failure requires one positive epsilon and a cutoff beyond every proposed threshold with a progression strictly above the proposed length bound.",
+      "quantifiers": "Each positive real epsilon has one natural threshold N₀ ≥ 2. The bound must hold for every N ≥ N₀ and every admissible progression at that N.",
+      "scope_and_credit": "Erdős and Graham's prime number theorem bound has a multiplier tending to one. The target asks for every positive multiplier. Granville's estimate for the least possible last prime at fixed length is conjectural.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7053e4efa09df719e9474584937b60fa57932ee7c45d9b263fed14d6cb533ec4",
+  "repository": "lean4human/L4H-20261212-201440-F1AC-LongestPrimeArithmeticProgressionIsSublogarithmic",
+  "reviewer_operation": "site-review-xeH7iI9LZiOiggViDQTT2I_PFu_jdAh9tIEvkhtflp0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The last paragraph of Section 2 on page 339 of the 1979 paper poses the all-prime question. The same question appears on page 23 of the 1980 monograph. Both scans display the terms a + kd for 0 ≤ k ≤ t and print a + kt < x. I read the latter as the last-term condition a + td < x. The displayed progression and the interval in Erdős Problems 200 support that reading. The real strict cutoff x selects exactly the integers up to N = ceil(x) − 1. The logarithms of N and x are asymptotically equivalent. Evaluating at x = N + 1 gives the converse passage to integer cutoffs. The printed final index t is one less than the length. The added one divided by log x tends to zero. The positive attainable lengths are bounded by N and hence form a finite set. Adding zero gives an attained maximum, and every positive maximum comes from an actual progression. The maximum satisfies the eventual bound exactly when all admissible progressions satisfy it with the same threshold. A proof gives the asserted decay. A negation gives a fixed positive epsilon and arbitrarily large cutoffs admitting a progression with length greater than epsilon times the logarithm. The paper records a logarithmic bound from the prime number theorem and then discusses progressions with a prescribed positive fraction of prime terms. The target captures the all-prime question listed as Erdős Problem 200. At Formal Conjectures commit 9bc65daced6ad17f08f3fada894af359ce75c38b, Erdos200.erdos_200 states the corresponding little-o claim and has a sorry placeholder. The referenced Erdős Problems catalogue extract lists the question as open. Green and Tao's theorem and Granville's bound and conjectural estimate have the background roles stated in the manuscript.",
+  "source_digest": "9b95fa155e13909d481055f820aeb781aa4ba3e78dce1b0ca09ae81606b041e3",
+  "target_id": "proposition"
+}
