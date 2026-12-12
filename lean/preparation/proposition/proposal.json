@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A progression of length $k\\ge 1$ has terms $a+id$ for $0\\le i<k$, with positive integers $a$ and $d$.",
+      "id": "progression",
+      "lean_fragment": "∀ a d k : ℕ, 0 < d → 0 < k →\n      (∀ i : ℕ, i < k → Nat.Prime (a + i * d) ∧ a + i * d ≤ N)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every term is prime and at most $N$.",
+      "id": "endpoint",
+      "lean_fragment": "∀ i : ℕ, i < k → Nat.Prime (a + i * d) ∧ a + i * d ≤ N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $L(N)$ be the maximum length of an arithmetic progression of primes in $\\{1,\\ldots,N\\}$",
+      "id": "maximum",
+      "lean_fragment": "∀ a d k : ℕ, 0 < d → 0 < k →\n      (∀ i : ℕ, i < k → Nat.Prime (a + i * d) ∧ a + i * d ≤ N) →\n      (k : ℝ) ≤ ε * Real.log (N : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $L(N)=0$ if there are no primes in that interval.",
+      "id": "empty-interval",
+      "lean_fragment": "0 < k →\n      (∀ i : ℕ, i < k → Nat.Prime (a + i * d) ∧ a + i * d ≤ N)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $L(N)=o(\\log N)$ as $N\\to\\infty$?",
+      "id": "little-o",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, 2 ≤ N₀ ∧\n  ∀ N : ℕ, N₀ ≤ N →\n    ∀ a d k : ℕ, 0 < d → 0 < k →\n      (∀ i : ℕ, i < k → Nat.Prime (a + i * d) ∧ a + i * d ≤ N) →\n      (k : ℝ) ≤ ε * Real.log (N : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-30b123d525032120cd2f8060ed83e33a651caf59",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement makes the proposed improvement uniform. For any positive multiplier of the logarithm, a single threshold must make the resulting bound valid at every larger cutoff for all prime progressions contained within that cutoff.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the question in their 1979 paper and repeated it in their 1980 monograph. Ben Green and Terence Tao proved that prime progressions exist in every length. Andrew Granville conjectured how the smallest attainable last prime grows with the length.",
+      "motivation": "The prime number theorem gives a logarithmic upper bound on how many terms a prime progression can have below a given cutoff. Erdős and Graham asked whether the ratio of the longest length to the logarithm of the cutoff tends to zero.",
+      "statement": "Let $L(N)$ be the maximum length of an arithmetic progression of primes in $\\{1,\\ldots,N\\}$, with $L(N)=0$ if there are no primes in that interval. Is $L(N)=o(\\log N)$ as $N\\to\\infty$?",
+      "title": "Erdős and Graham’s question on the growth of the longest arithmetic progression of primes"
+    },
+    "zh": {
+      "contribution": "形式命题把上界写成统一要求。给定任意正的倍数，只需选定一个阈值。对于此后每个上界，所有项都落在其中的素数等差数列，长度都必须受该上界的自然对数乘以这个倍数所控制。",
+      "credit": "保罗·埃尔德什和罗纳德·格雷厄姆于一九七九年在论文中提出此问，并于次年在专著中重述。本·格林和陶哲轩证明了任意长度的素数等差数列都存在。安德鲁·格兰维尔猜测了给定长度时最小可能末项的增长速度。",
+      "motivation": "素数定理给出了给定上界内素数等差数列长度的对数上界。埃尔德什与格雷厄姆问，最长长度与上界的自然对数之比是否趋于零。",
+      "statement": "令 $L(N)$ 为 $\\{1,\\ldots,N\\}$ 中素数等差数列的最大长度。区间内没有素数时，令 $L(N)=0$。当 $N\\to\\infty$ 时，是否有 $L(N)=o(\\log N)$？",
+      "title": "埃尔德什与格雷厄姆关于最长素数等差数列增长速度的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-201440-F1AC-LongestPrimeArithmeticProgressionIsSublogarithmic",
+  "review_scope": {
+    "boundary_cases": "The cutoff includes equality. A singleton can use difference one. The maximum is zero at N equal to zero or one. Choosing a threshold of at least two makes the real logarithm positive throughout the tail.",
+    "correspondence": {
+      "conclusion": "For each positive real epsilon, there is a natural threshold after which all admissible lengths are bounded by epsilon times the natural logarithm of the cutoff.",
+      "correspondence": "Positive difference gives distinct terms, so every attainable length is at most N. Adjoining zero gives a finite nonempty set of lengths. Bounding its attained maximum and uniformly bounding all positive attainable lengths are equivalent on the tail.",
+      "definitions": "The indexed terms are a + i d for natural indices from zero through k minus one. The maximum is taken over the attainable lengths together with zero.",
+      "hypotheses": "The common difference and length are positive. Every indexed term is prime and at most N. Primality at index zero forces the first term to be at least two.",
+      "reviewer": "site-review-xeH7iI9LZiOiggViDQTT2I_PFu_jdAh9tIEvkhtflp0",
+      "scope": "The all-prime question is the first question in the source paragraph and the one listed as Erdős Problem 200. The same paragraph also discusses progressions with a positive fraction of prime terms.",
+      "source_statement": "Erdős and Graham ask whether the longest all-prime arithmetic progression below a cutoff has sublogarithmic length. The question appears at the end of Section 2 on printed page 339 of the 1979 paper and page 23 of the 1980 monograph. Erdős Problems 200 states it for primes at most a natural number N."
+    },
+    "dependencies": "The target uses Mathlib natural primality and the real natural logarithm. Its correspondence follows from finite maxima, order and real logarithm properties. The fixed Formal Conjectures statement provides an independent comparison.",
+    "domains": "The cutoff, threshold, first term, common difference, length and index are natural numbers. Epsilon, the cast of the length and the natural logarithm are real.",
+    "nonvacuity": "For every N at least two, the singleton with first term two and difference one satisfies the hypotheses. For N at least seven, the progression 3, 5, 7 supplies a three-term example.",
+    "preparer": "site-publication-30b123d525032120cd2f8060ed83e33a651caf59",
+    "reviewer": "site-review-xeH7iI9LZiOiggViDQTT2I_PFu_jdAh9tIEvkhtflp0",
+    "source_sha256": "9b95fa155e13909d481055f820aeb781aa4ba3e78dce1b0ca09ae81606b041e3",
+    "target_digest": "b06d45636396221680c9be2a2ad2437d2382fd3fd5e7c0a04bd4073aca3f045a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "1979 paper, Section 2, last paragraph, printed p. 339 (PDF p. 15). Repeated in the 1980 monograph, Section 2, last paragraph, printed p. 23 (PDF p. 19). Erdős Problems, No. 200.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Graham asked the question and recorded a logarithmic upper bound from the prime number theorem. Green and Tao proved the existence of arbitrarily long prime progressions. Granville gave a conjectural estimate for their least endpoint at a given length.",
+    "revision": "30b123d525032120cd2f8060ed83e33a651caf59",
+    "sha256": "9b95fa155e13909d481055f820aeb781aa4ba3e78dce1b0ca09ae81606b041e3"
+  },
+  "source_digest": "9b95fa155e13909d481055f820aeb781aa4ba3e78dce1b0ca09ae81606b041e3",
+  "sources": {
+    "README.md": {
+      "sha256": "9b95fa155e13909d481055f820aeb781aa4ba3e78dce1b0ca09ae81606b041e3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, 2 ≤ N₀ ∧\n  ∀ N : ℕ, N₀ ≤ N →\n    ∀ a d k : ℕ, 0 < d → 0 < k →\n      (∀ i : ℕ, i < k → Nat.Prime (a + i * d) ∧ a + i * d ≤ N) →\n      (k : ℝ) ≤ ε * Real.log (N : ℝ)\n)\n",
+    "state": "preparing",
+    "target_digest": "b06d45636396221680c9be2a2ad2437d2382fd3fd5e7c0a04bd4073aca3f045a"
+  },
+  "target_id": "proposition"
+}
