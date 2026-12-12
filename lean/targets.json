@@ -24,6 +24,30 @@
           "value": "命题刻画在给定上限下素数等差数列长度的渐近限制。正向证明须给出对所有此类数列统一成立的上界。否证可沿一列趋于无穷的上限，证明数列长度与上限对数之比始终大于某个正常数。"
         }
       },
+      "review": {
+        "boundary_cases": "The cutoff includes equality. A singleton can use difference one. The maximum is zero at N equal to zero or one. Choosing a threshold of at least two makes the real logarithm positive throughout the tail.",
+        "correspondence": {
+          "conclusion": "For each positive real epsilon, there is a natural threshold after which all admissible lengths are bounded by epsilon times the natural logarithm of the cutoff.",
+          "correspondence": "Positive difference gives distinct terms, so every attainable length is at most N. Adjoining zero gives a finite nonempty set of lengths. Bounding its attained maximum and uniformly bounding all positive attainable lengths are equivalent on the tail.",
+          "definitions": "The indexed terms are a + i d for natural indices from zero through k minus one. The maximum is taken over the attainable lengths together with zero.",
+          "hypotheses": "The common difference and length are positive. Every indexed term is prime and at most N. Primality at index zero forces the first term to be at least two.",
+          "reviewer": "site-review-xeH7iI9LZiOiggViDQTT2I_PFu_jdAh9tIEvkhtflp0",
+          "scope": "The all-prime question is the first question in the source paragraph and the one listed as Erdős Problem 200. The same paragraph also discusses progressions with a positive fraction of prime terms.",
+          "source_statement": "Erdős and Graham ask whether the longest all-prime arithmetic progression below a cutoff has sublogarithmic length. The question appears at the end of Section 2 on printed page 339 of the 1979 paper and page 23 of the 1980 monograph. Erdős Problems 200 states it for primes at most a natural number N."
+        },
+        "dependencies": "The target uses Mathlib natural primality and the real natural logarithm. Its correspondence follows from finite maxima, order and real logarithm properties. The fixed Formal Conjectures statement provides an independent comparison.",
+        "domains": "The cutoff, threshold, first term, common difference, length and index are natural numbers. Epsilon, the cast of the length and the natural logarithm are real.",
+        "evidence": {
+          "audit_sha256": "559fc55aff0039701d02d70a0b3ec3c1302edf5c651288a37d751608ebdd69ed",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7053e4efa09df719e9474584937b60fa57932ee7c45d9b263fed14d6cb533ec4"
+        },
+        "nonvacuity": "For every N at least two, the singleton with first term two and difference one satisfies the hypotheses. For N at least seven, the progression 3, 5, 7 supplies a three-term example.",
+        "preparer": "site-publication-30b123d525032120cd2f8060ed83e33a651caf59",
+        "reviewer": "site-review-xeH7iI9LZiOiggViDQTT2I_PFu_jdAh9tIEvkhtflp0",
+        "source_sha256": "9b95fa155e13909d481055f820aeb781aa4ba3e78dce1b0ca09ae81606b041e3",
+        "target_digest": "b06d45636396221680c9be2a2ad2437d2382fd3fd5e7c0a04bd4073aca3f045a"
+      },
       "source": {
         "authors": [
           "Paul Erdős",
@@ -35,7 +59,7 @@
         "revision": "30b123d525032120cd2f8060ed83e33a651caf59",
         "sha256": "9b95fa155e13909d481055f820aeb781aa4ba3e78dce1b0ca09ae81606b041e3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b06d45636396221680c9be2a2ad2437d2382fd3fd5e7c0a04bd4073aca3f045a"
     }
   }
