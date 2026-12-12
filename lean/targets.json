@@ -32,8 +32,8 @@
         "locator": "1979 paper, Section 2, last paragraph, printed p. 339 (PDF p. 15). Repeated in the 1980 monograph, Section 2, last paragraph, printed p. 23 (PDF p. 19). Erdős Problems, No. 200.",
         "path": "README.md",
         "prior_credit": "Erdős and Graham asked the question and recorded a logarithmic upper bound from the prime number theorem. Green and Tao proved the existence of arbitrarily long prime progressions. Granville gave a conjectural estimate for their least endpoint at a given length.",
-        "revision": "b0e0cfccc1964b800814cf4c8828f96fa8d57ae3",
-        "sha256": "fb06cfac44d3f8967007245be16e5445422a8fbef4859407585e63b41a44b6fe"
+        "revision": "30b123d525032120cd2f8060ed83e33a651caf59",
+        "sha256": "9b95fa155e13909d481055f820aeb781aa4ba3e78dce1b0ca09ae81606b041e3"
       },
       "state": "preparing",
       "target_digest": "b06d45636396221680c9be2a2ad2437d2382fd3fd5e7c0a04bd4073aca3f045a"
